@@ -1,0 +1,11 @@
+import { createAuthClient } from "better-auth/react";
+import Constants from "expo-constants";
+
+const baseUrl =
+  Constants.expoConfig?.extra?.apiUrl ??
+  process.env.EXPO_PUBLIC_API_URL ??
+  "http://localhost:4200";
+
+export const authClient = createAuthClient({
+  baseURL: baseUrl,
+});
